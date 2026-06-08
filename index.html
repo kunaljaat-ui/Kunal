@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Best Friend Day ❤️</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    /* CSS Code yahan merge kar diya hai taaki design turant chaley */
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffe5ec, #ffb3c1);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #4a4a4a;
+        text-align: center;
+    }
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        max-width: 350px;
+        width: 90%;
+        display: none; /* Pehle sab hidden rahenge */
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    .card.active {
+        display: block; /* Sirf active card dikhega */
+    }
+    h1 { color: #ff477e; font-size: 24px; margin-bottom: 15px; }
+    h2 { color: #ff70a6; font-size: 20px; }
+    p { font-size: 16px; line-height: 1.6; color: #6c757d; }
+    button {
+        background: #ff477e;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(255,71,126,0.3);
+        transition: 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    .friend-img { border-radius: 15px; margin: 15px 0; width: 100%; max-width: 250px; height: auto; }
+    
+    /* Welcome Popup Styling */
+    #music-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: #ffb3c1; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; z-index: 9999;
+    }
+    .kunal-credit {
+        font-size: 14px;
+        color: #ff477e;
+        font-weight: bold;
+        margin-top: 25px;
+        border-top: 1px dashed #ffb3c1;
+        padding-top: 15px;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div id="music-overlay">
+    <h2 style="color: white; margin-bottom: 20px;">💖 A Surprise For My Bestie 💖</h2>
+    <button style="background: white; color: #ff477e; font-weight: bold; font-size: 18px;" onclick="startEverything()">Tap to Open ✨</button>
+</div>
+
+<div class="card" id="page1">
+    <h1>💖 Happy Best Friend Day 💖</h1>
+    <p>You are my favorite person! Aur mere har pagalpan ka hissa banne ke liye thank you. ✨</p>
+    <img src="https://via.placeholder.com/250" class="friend-img">
+    <br>
+    <button onclick="nextPage(2)">Next ➜</button>
+</div>
+
+<div class="card" id="page2">
+    <h1>🌸 Thank You For Being My Best Friend 🌸</h1>
+    <p>A true friend is someone who makes every moment special. Thank you for always being there when I need you the most.</p>
+    <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<div class="card" id="page3">
+    <h1>✨ You Make Life Better ✨</h1>
+    <p>Life becomes brighter, happier, and more meaningful with a sweet friend like you.</p>
+    <button onclick="nextPage(4)">Celebrate 🎉</button>
+</div>
+
+<div class="card" id="page4">
+    <h1>🎁 Final Surprise 🎁</h1>
+    <h2>You Are Amazing ❤️</h2>
+    <p>Thank you for every smile, every memory, and every single moment.</p>
+    <h3>💝 Happy Best Friend Day 💝</h3>
+    
+    <div class="kunal-credit">
+        With Love, <br>
+        👑 Kunal Chahar 👑 <br>
+        <span style="font-weight: normal; font-style: italic; color: #888;">"Duniya chahe badal jaye, par tera ye yaar kabhi nahi badlega!"</span>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="tera yrr.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startEverything() {
+    var audio = document.getElementById("bgMusic");
+    audio.play().catch(function(error) {
+        console.log("Audio play failed:", error);
+    });
+    
+    document.getElementById("music-overlay").style.display = "none";
+    document.getElementById("page1").classList.add("active");
+}
+
+function nextPage(pageNum) {
+    document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+    document.getElementById("page" + pageNum).classList.add("active");
+}
+</script>
+</body>
+</html>
